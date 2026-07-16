@@ -23,7 +23,7 @@
       [
         'org.gnome.Ptyxis.desktop',
         'com.brave.Browser.desktop',
-        'code.desktop',
+        'codium.desktop',
         'org.gnome.Nautilus.desktop',
         'md.obsidian.Obsidian.desktop',
         'org.gnome.Software.desktop'
