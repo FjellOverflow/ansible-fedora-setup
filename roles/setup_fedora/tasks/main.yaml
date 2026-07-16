@@ -21,8 +21,8 @@
       - tree
       - wget
 
-- name: Setup zsh
-  ansible.builtin.import_tasks: tasks/setup-zsh.yaml
+- name: Setup fish
+  ansible.builtin.import_tasks: tasks/setup-fish.yaml
 
 - name: Setup git
   ansible.builtin.import_tasks: tasks/setup-git.yaml
