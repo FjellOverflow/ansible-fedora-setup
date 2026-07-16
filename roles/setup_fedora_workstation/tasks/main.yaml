@@ -83,5 +83,10 @@
     - tailscale
     - mise
 
+- name: Setup GnuPG agent
+  ansible.builtin.include_role:
+    name: setup_fedora
+    tasks_from: setup-gnupg-agent.yaml
+
 - name: Teak GNOME settings
   ansible.builtin.import_tasks: tasks/gnome-settings.yaml
