@@ -24,5 +24,8 @@
 - name: Setup zsh
   ansible.builtin.import_tasks: tasks/setup-zsh.yaml
 
+- name: Setup git
+  ansible.builtin.import_tasks: tasks/setup-git.yaml
+
 - name: Setup passwordless sudo
   ansible.builtin.import_tasks: tasks/setup-passwordless-sudo.yaml
