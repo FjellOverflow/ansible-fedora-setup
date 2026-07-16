@@ -1,0 +1,12 @@
+---
+# https://mise.jdx.dev/installing-mise.html#dnf
+
+- name: Enable mise COPR
+  become: true
+  community.general.copr:
+    name: jdxcode/mise
+
+- name: Install mise
+  become: true
+  ansible.builtin.dnf:
+    name: mise

@@ -81,6 +81,7 @@
     - vscode
     - mullvad
     - tailscale
+    - mise
 
 - name: Teak GNOME settings
   ansible.builtin.import_tasks: tasks/gnome-settings.yaml
