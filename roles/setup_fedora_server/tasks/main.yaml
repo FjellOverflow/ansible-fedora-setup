@@ -17,13 +17,35 @@
     dest: "/home/{{ setup_fedora_server_username }}/.tmux.conf"
     mode: "0644"
 
-- name: Autostart tmux in .zshrc
-  ansible.builtin.blockinfile:
-    path: "/home/{{ setup_fedora_server_username }}/.zshrc"
-    insertafter: "plugins=\\("
-    block: |
-      ZSH_TMUX_AUTOSTART=true
-      ZSH_TMUX_DEFAULT_SESSION_NAME=default
+- name: Ensure fish conf.d directory exists
+  ansible.builtin.file:
+    path: "/home/{{ setup_fedora_server_username }}/.config/fish/conf.d"
+    state: directory
+    mode: "0755"
+
+# https://github.com/budimanjojo/tmux.fish
+
+- name: Clone tmux.fish plugin
+  ansible.builtin.git:
+    repo: "https://github.com/budimanjojo/tmux.fish"
+    dest: "/home/{{ setup_fedora_server_username }}/.local/share/tmux.fish"
+    version: HEAD # noqa: latest
+
+- name: Install tmux.fish into fish conf.d
+  ansible.builtin.copy:
+    src: "/home/{{ setup_fedora_server_username }}/.local/share/tmux.fish/conf.d/"
+    dest: "/home/{{ setup_fedora_server_username }}/.config/fish/conf.d/"
+    remote_src: true
+    mode: "0644"
+
+- name: Autostart tmux in fish config
+  ansible.builtin.copy:
+    dest: "/home/{{ setup_fedora_server_username }}/.config/fish/conf.d/zz-tmux-autostart.fish"
+    mode: "0644"
+    content: |
+      # sorted after tmux.fish so plugins autostart handler exists first
+      set -g fish_tmux_autostart true
+      set -g fish_tmux_default_session_name default
 
 - name: Install server specific packages
   become: true
