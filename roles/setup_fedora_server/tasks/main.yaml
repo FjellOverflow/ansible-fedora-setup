@@ -23,8 +23,6 @@
     state: directory
     mode: "0755"
 
-# https://github.com/budimanjojo/tmux.fish
-
 - name: Clone tmux.fish plugin
   ansible.builtin.git:
     repo: "https://github.com/budimanjojo/tmux.fish"
@@ -43,7 +41,6 @@
     dest: "/home/{{ setup_fedora_server_username }}/.config/fish/conf.d/zz-tmux-autostart.fish"
     mode: "0644"
     content: |
-      # sorted after tmux.fish so plugins autostart handler exists first
       set -g fish_tmux_autostart true
       set -g fish_tmux_default_session_name default
 
