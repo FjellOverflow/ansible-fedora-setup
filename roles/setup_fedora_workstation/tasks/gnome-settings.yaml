@@ -88,7 +88,7 @@
     - name: Set new font
       community.general.dconf:
         key: /org/gnome/Ptyxis/font-name
-        value: "'Fira Code 16'"
+        value: "'FiraCode Nerd Font Mono 16'"
 
 - name: Set terminal theme
   block:

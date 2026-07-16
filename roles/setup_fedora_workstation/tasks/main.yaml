@@ -45,7 +45,6 @@
       - gnome-tweaks
       - gparted
       - seahorse
-      - fira-code-fonts
       - python3-psutil
 
 - name: Enable flathub remote
@@ -83,6 +82,7 @@
     - mullvad
     - tailscale
     - mise
+    - firacode-nerd
 
 - name: Enable Fedora third-party repositories
   become: true
