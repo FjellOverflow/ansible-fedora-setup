@@ -44,6 +44,7 @@
       - syncthing
       - gnome-tweaks
       - gparted
+      - seahorse
       - fira-code-fonts
       - python3-psutil
 
