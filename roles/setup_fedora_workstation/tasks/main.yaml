@@ -84,6 +84,11 @@
     - tailscale
     - mise
 
+- name: Enable Fedora third-party repositories
+  become: true
+  ansible.builtin.command: fedora-third-party enable
+  changed_when: false
+
 - name: Setup GnuPG agent
   ansible.builtin.include_role:
     name: setup_fedora
