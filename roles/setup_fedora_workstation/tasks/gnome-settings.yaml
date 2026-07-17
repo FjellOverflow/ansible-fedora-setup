@@ -34,6 +34,11 @@
     key: /org/gnome/desktop/wm/preferences/button-layout
     value: "'appmenu:minimize,maximize,close'"
 
+- name: Set keyboard layout
+  community.general.dconf:
+    key: /org/gnome/desktop/input-sources/sources
+    value: "[('xkb', 'no')]"
+
 # shortcuts
 
 - name: Close windows with SUPER + q
