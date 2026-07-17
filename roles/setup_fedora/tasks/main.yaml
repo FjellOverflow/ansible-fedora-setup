@@ -21,6 +21,9 @@
       - tree
       - wget
 
+- name: Setup locale
+  ansible.builtin.import_tasks: tasks/setup-locale.yaml
+
 - name: Setup fish
   ansible.builtin.import_tasks: tasks/setup-fish.yaml
 
