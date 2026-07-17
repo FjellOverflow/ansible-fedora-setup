@@ -1,5 +1,4 @@
 ---
-# https://tailscale.com/kb/1511/install-fedora-2
 
 - name: Add Tailscale repository
   become: true

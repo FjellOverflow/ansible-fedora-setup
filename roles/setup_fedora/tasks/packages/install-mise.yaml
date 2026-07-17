@@ -1,5 +1,4 @@
 ---
-# https://mise.jdx.dev/installing-mise.html#dnf
 
 - name: Enable mise COPR
   become: true

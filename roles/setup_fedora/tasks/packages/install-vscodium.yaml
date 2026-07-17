@@ -1,5 +1,4 @@
 ---
-# https://vscodium.com/#install-on-fedora-rhel-centos-rockylinux-opensuse-rpm-package
 
 - name: Import VSCodium key
   become: true
