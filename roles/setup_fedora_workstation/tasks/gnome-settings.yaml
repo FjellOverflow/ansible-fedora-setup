@@ -179,7 +179,8 @@
     - folder: Media
       apps: "['org.gnome.Decibels.desktop', 'org.gnome.Loupe.desktop', 'org.gnome.Showtime.desktop', 'org.videolan.VLC.desktop']"
     - folder: Office
-      apps: "['libreoffice-writer.desktop', 'libreoffice-calc.desktop', 'libreoffice-impress.desktop', 'libreoffice-draw.desktop', 'libreoffice-math.desktop', 'libreoffice-base.desktop', 'libreoffice-startcenter.desktop']"
+      apps: "['libreoffice-writer.desktop', 'libreoffice-calc.desktop', 'libreoffice-impress.desktop', 'libreoffice-draw.desktop', 'libreoffice-math.desktop', 'libreoffice-base.desktop',
+        'libreoffice-startcenter.desktop']"
     - folder: Settings
       apps: "['ca.desrt.dconf-editor.desktop', 'com.mattjakeman.ExtensionManager.desktop', 'org.gnome.Extensions.desktop', 'org.gnome.Settings.desktop', 'org.gnome.tweaks.desktop']"
     - folder: Sync

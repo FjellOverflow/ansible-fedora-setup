@@ -1,5 +1,4 @@
 ---
-
 - name: Enable mise COPR
   become: true
   community.general.copr:

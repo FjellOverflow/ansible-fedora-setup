@@ -1,5 +1,4 @@
 ---
-
 - name: Import Brave key
   become: true
   ansible.builtin.rpm_key:
