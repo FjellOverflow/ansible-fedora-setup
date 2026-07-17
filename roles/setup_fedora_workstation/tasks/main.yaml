@@ -47,6 +47,13 @@
       - seahorse
       - python3-psutil
 
+- name: Enable syncthing service
+  become: true
+  ansible.builtin.service:
+    name: "syncthing@{{ setup_fedora_username }}"
+    enabled: true
+    state: started
+
 - name: Enable flathub remote
   community.general.flatpak_remote:
     name: flathub
