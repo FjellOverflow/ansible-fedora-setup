@@ -42,6 +42,7 @@
   ansible.builtin.dnf:
     name:
       - syncthing
+      - gnome-boxes
       - gnome-tweaks
       - gparted
       - seahorse
