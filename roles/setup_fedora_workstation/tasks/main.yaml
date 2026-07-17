@@ -44,9 +44,34 @@
       - syncthing
       - gnome-boxes
       - gnome-tweaks
+      - baobab
+      - dconf-editor
+      - decibels
+      - gnome-calculator
+      - gnome-connections
+      - gnome-disk-utility
+      - gnome-font-viewer
+      - gnome-logs
+      - gnome-system-monitor
+      - gnome-text-editor
+      - loupe
+      - nautilus
+      - papers
+      - showtime
+      - snapshot
+      - libreoffice-writer
+      - libreoffice-calc
+      - libreoffice-impress
+      - libreoffice-draw
+      - libreoffice-math
+      - libreoffice-base
       - gparted
       - seahorse
       - python3-psutil
+      - gnome-shell-extension-apps-menu
+      - gnome-shell-extension-places-menu
+      - gnome-shell-extension-window-list
+      - gnome-shell-extension-gsconnect
 
 - name: Enable syncthing service
   become: true
