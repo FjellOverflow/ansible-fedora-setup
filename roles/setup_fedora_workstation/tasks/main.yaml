@@ -71,7 +71,6 @@
       - md.obsidian.Obsidian
       - org.videolan.VLC
       - com.mattjakeman.ExtensionManager
-      - com.brave.Browser
       - org.inkscape.Inkscape
       - com.bitwarden.desktop
       - org.gnome.DejaDup
@@ -85,6 +84,7 @@
     tasks_from: "packages/install-{{ item }}.yaml"
   loop:
     - docker
+    - brave
     - vscodium
     - mullvad
     - tailscale
@@ -103,6 +103,16 @@
 
 - name: Setup keyboard layout
   ansible.builtin.import_tasks: tasks/keyboard.yaml
+
+- name: Check default browser
+  ansible.builtin.command: xdg-settings check default-web-browser brave-browser.desktop
+  register: setup_fedora_default_browser
+  changed_when: false
+
+- name: Set Brave as default browser
+  ansible.builtin.command: xdg-settings set default-web-browser brave-browser.desktop
+  when: "'yes' not in setup_fedora_default_browser.stdout"
+  changed_when: true
 
 - name: Teak GNOME settings
   ansible.builtin.import_tasks: tasks/gnome-settings.yaml

@@ -22,7 +22,7 @@
     value: >
       [
         'org.gnome.Ptyxis.desktop',
-        'com.brave.Browser.desktop',
+        'brave-browser.desktop',
         'codium.desktop',
         'org.gnome.Nautilus.desktop',
         'md.obsidian.Obsidian.desktop',
