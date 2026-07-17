@@ -94,5 +94,8 @@
     name: setup_fedora
     tasks_from: setup-gnupg-agent.yaml
 
+- name: Setup keyboard layout
+  ansible.builtin.import_tasks: tasks/keyboard.yaml
+
 - name: Teak GNOME settings
   ansible.builtin.import_tasks: tasks/gnome-settings.yaml
