@@ -127,6 +127,9 @@
     name: setup_fedora
     tasks_from: setup-gnupg-agent.yaml
 
+- name: Setup appearance
+  ansible.builtin.import_tasks: tasks/appearance.yaml
+
 - name: Setup keyboard layout
   ansible.builtin.import_tasks: tasks/keyboard.yaml
 

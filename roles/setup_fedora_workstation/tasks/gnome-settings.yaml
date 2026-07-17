@@ -16,6 +16,21 @@
     key: /org/gnome/desktop/interface/color-scheme
     value: "'prefer-dark'"
 
+- name: Set desktop background
+  community.general.dconf:
+    key: /org/gnome/desktop/background/picture-uri
+    value: "'file:///home/{{ setup_fedora_username }}/.local/share/backgrounds/fedora.png'"
+
+- name: Set desktop background (dark)
+  community.general.dconf:
+    key: /org/gnome/desktop/background/picture-uri-dark
+    value: "'file:///home/{{ setup_fedora_username }}/.local/share/backgrounds/fedora.png'"
+
+- name: Set desktop background zoom
+  community.general.dconf:
+    key: /org/gnome/desktop/background/picture-options
+    value: "'zoom'"
+
 - name: Pinned apps
   community.general.dconf:
     key: /org/gnome/shell/favorite-apps
@@ -123,10 +138,53 @@
     key: /org/gnome/shell/enabled-extensions
     value: >
       [
-        'places-menu@gnome-shell-extensions.gcampax.github.com','window-list@gnome-shell-extensions.gcampax.github.com','apps-menu@gnome-shell-extensions.gcampax.github.com'
+        'places-menu@gnome-shell-extensions.gcampax.github.com','window-list@gnome-shell-extensions.gcampax.github.com','apps-menu@gnome-shell-extensions.gcampax.github.com','gsconnect@andyholmes.github.io'
       ]
 
 - name: Disable extensions
   community.general.dconf:
     key: /org/gnome/shell/disabled-extensions
     value: "['background-logo@fedorahosted.org']"
+
+# app folders
+
+- name: Register app folders
+  community.general.dconf:
+    key: /org/gnome/desktop/app-folders/folder-children
+    value: "['Disk', 'Graphics', 'Media', 'Office', 'Settings', 'Sync', 'System', 'Utilities']"
+
+- name: Set app folder names
+  community.general.dconf:
+    key: "/org/gnome/desktop/app-folders/folders/{{ item }}/name"
+    value: "'{{ item }}'"
+  loop:
+    - Disk
+    - Graphics
+    - Media
+    - Office
+    - Settings
+    - Sync
+    - System
+    - Utilities
+
+- name: Set app folder contents
+  community.general.dconf:
+    key: "/org/gnome/desktop/app-folders/folders/{{ item.folder }}/apps"
+    value: "{{ item.apps }}"
+  loop:
+    - folder: Disk
+      apps: "['org.gnome.baobab.desktop', 'org.gnome.DiskUtility.desktop', 'gparted.desktop']"
+    - folder: Graphics
+      apps: "['org.gimp.GIMP.desktop', 'org.inkscape.Inkscape.desktop']"
+    - folder: Media
+      apps: "['org.gnome.Decibels.desktop', 'org.gnome.Loupe.desktop', 'org.gnome.Showtime.desktop', 'org.videolan.VLC.desktop']"
+    - folder: Office
+      apps: "['libreoffice-writer.desktop', 'libreoffice-calc.desktop', 'libreoffice-impress.desktop', 'libreoffice-draw.desktop', 'libreoffice-math.desktop', 'libreoffice-base.desktop', 'libreoffice-startcenter.desktop']"
+    - folder: Settings
+      apps: "['ca.desrt.dconf-editor.desktop', 'com.mattjakeman.ExtensionManager.desktop', 'org.gnome.Extensions.desktop', 'org.gnome.Settings.desktop', 'org.gnome.tweaks.desktop']"
+    - folder: Sync
+      apps: "['org.freefilesync.FreeFileSync.desktop', 'org.freefilesync.FreeFileSync.RealTimeSync.desktop', 'syncthing-start.desktop', 'syncthing-ui.desktop']"
+    - folder: System
+      apps: "['org.gnome.Connections.desktop', 'org.gnome.font-viewer.desktop', 'org.gnome.Logs.desktop', 'org.gnome.SystemMonitor.desktop']"
+    - folder: Utilities
+      apps: "['org.gnome.Calculator.desktop', 'org.gnome.Snapshot.desktop', 'org.gnome.Papers.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.seahorse.Application.desktop']"
