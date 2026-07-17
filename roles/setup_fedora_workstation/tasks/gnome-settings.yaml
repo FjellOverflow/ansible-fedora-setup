@@ -34,15 +34,15 @@
 - name: Pinned apps
   community.general.dconf:
     key: /org/gnome/shell/favorite-apps
-    value: >
-      [
-        'org.gnome.Ptyxis.desktop',
-        'brave-browser.desktop',
-        'codium.desktop',
-        'org.gnome.Nautilus.desktop',
-        'md.obsidian.Obsidian.desktop',
-        'org.gnome.Software.desktop'
-      ]
+    value: "{{ favorite_apps }}"
+  vars:
+    favorite_apps:
+      - org.gnome.Ptyxis.desktop
+      - brave-browser.desktop
+      - codium.desktop
+      - org.gnome.Nautilus.desktop
+      - md.obsidian.Obsidian.desktop
+      - org.gnome.Software.desktop
 
 - name: Minimize & maximize windows
   community.general.dconf:
@@ -136,10 +136,13 @@
 - name: Enable extensions
   community.general.dconf:
     key: /org/gnome/shell/enabled-extensions
-    value: >
-      [
-        'places-menu@gnome-shell-extensions.gcampax.github.com','window-list@gnome-shell-extensions.gcampax.github.com','apps-menu@gnome-shell-extensions.gcampax.github.com','gsconnect@andyholmes.github.io'
-      ]
+    value: "{{ enabled_extensions }}"
+  vars:
+    enabled_extensions:
+      - places-menu@gnome-shell-extensions.gcampax.github.com
+      - window-list@gnome-shell-extensions.gcampax.github.com
+      - apps-menu@gnome-shell-extensions.gcampax.github.com
+      - gsconnect@andyholmes.github.io
 
 - name: Disable extensions
   community.general.dconf:
@@ -173,19 +176,52 @@
     value: "{{ item.apps }}"
   loop:
     - folder: Disk
-      apps: "['org.gnome.baobab.desktop', 'org.gnome.DiskUtility.desktop', 'gparted.desktop']"
+      apps:
+        - org.gnome.baobab.desktop
+        - org.gnome.DiskUtility.desktop
+        - gparted.desktop
     - folder: Graphics
-      apps: "['org.gimp.GIMP.desktop', 'org.inkscape.Inkscape.desktop']"
+      apps:
+        - org.gimp.GIMP.desktop
+        - org.inkscape.Inkscape.desktop
     - folder: Media
-      apps: "['org.gnome.Decibels.desktop', 'org.gnome.Loupe.desktop', 'org.gnome.Showtime.desktop', 'org.videolan.VLC.desktop']"
+      apps:
+        - org.gnome.Decibels.desktop
+        - org.gnome.Loupe.desktop
+        - org.gnome.Showtime.desktop
+        - org.videolan.VLC.desktop
     - folder: Office
-      apps: "['libreoffice-writer.desktop', 'libreoffice-calc.desktop', 'libreoffice-impress.desktop', 'libreoffice-draw.desktop', 'libreoffice-math.desktop', 'libreoffice-base.desktop',
-        'libreoffice-startcenter.desktop']"
+      apps:
+        - libreoffice-writer.desktop
+        - libreoffice-calc.desktop
+        - libreoffice-impress.desktop
+        - libreoffice-draw.desktop
+        - libreoffice-math.desktop
+        - libreoffice-base.desktop
+        - libreoffice-startcenter.desktop
     - folder: Settings
-      apps: "['ca.desrt.dconf-editor.desktop', 'com.mattjakeman.ExtensionManager.desktop', 'org.gnome.Extensions.desktop', 'org.gnome.Settings.desktop', 'org.gnome.tweaks.desktop']"
+      apps:
+        - ca.desrt.dconf-editor.desktop
+        - com.mattjakeman.ExtensionManager.desktop
+        - org.gnome.Extensions.desktop
+        - org.gnome.Settings.desktop
+        - org.gnome.tweaks.desktop
     - folder: Sync
-      apps: "['org.freefilesync.FreeFileSync.desktop', 'org.freefilesync.FreeFileSync.RealTimeSync.desktop', 'syncthing-start.desktop', 'syncthing-ui.desktop']"
+      apps:
+        - org.freefilesync.FreeFileSync.desktop
+        - org.freefilesync.FreeFileSync.RealTimeSync.desktop
+        - syncthing-start.desktop
+        - syncthing-ui.desktop
     - folder: System
-      apps: "['org.gnome.Connections.desktop', 'org.gnome.font-viewer.desktop', 'org.gnome.Logs.desktop', 'org.gnome.SystemMonitor.desktop']"
+      apps:
+        - org.gnome.Connections.desktop
+        - org.gnome.font-viewer.desktop
+        - org.gnome.Logs.desktop
+        - org.gnome.SystemMonitor.desktop
     - folder: Utilities
-      apps: "['org.gnome.Calculator.desktop', 'org.gnome.Snapshot.desktop', 'org.gnome.Papers.desktop', 'org.gnome.TextEditor.desktop', 'org.gnome.seahorse.Application.desktop']"
+      apps:
+        - org.gnome.Calculator.desktop
+        - org.gnome.Snapshot.desktop
+        - org.gnome.Papers.desktop
+        - org.gnome.TextEditor.desktop
+        - org.gnome.seahorse.Application.desktop

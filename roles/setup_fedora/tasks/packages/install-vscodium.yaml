@@ -26,13 +26,15 @@
   changed_when: false
 
 - name: Install VSCodium extensions
-  ansible.builtin.command: "codium --install-extension {{ item }}"
+  ansible.builtin.command: "codium --install-extension {{ extension }}"
   loop:
     - jnoortheen.nix-ide
     - vscode-icons-team.vscode-icons
     - zhuangtongfa.material-theme
     - jeanp413.open-remote-ssh
-  when: item not in setup_fedora_vscodium_installed.stdout_lines
+  loop_control:
+    loop_var: extension
+  when: extension not in setup_fedora_vscodium_installed.stdout_lines
   changed_when: true
 
 - name: Ensure VSCodium user config directory exists
