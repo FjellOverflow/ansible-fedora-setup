@@ -29,18 +29,23 @@ The playbook contains the following tasks:
 | Fedora                                | Workstation | Server |
 |---------------------------------------|-------------|--------|
 | Upgrade packages                      | ✅          | ✅     |
-| Remove packages                       | ✅          | ❌     |
-| Install deskop apps                   | ✅          | ❌     |
-| Install docker                        | ✅          | ✅     |
-| Install taiscale                      | ✅          | ✅     |
 | Install small utilities               | ✅          | ✅     |
-| Setup zsh (oh-my-zsh, plugins)        | ✅          | ✅     |
+| Setup locale & timezone               | ✅          | ✅     |
+| Setup fish + starship                 | ✅          | ✅     |
+| Setup git                             | ✅          | ✅     |
 | Enable passwordless sudo              | ✅          | ✅     |
+| Install docker                        | ✅          | ✅     |
+| Install tailscale                     | ✅          | ✅     |
+| Remove packages                       | ✅          | ❌     |
+| Install desktop apps                  | ✅          | ❌     |
+| Install FiraCode Nerd Font            | ✅          | ❌     |
+| Setup GnuPG agent                     | ✅          | ❌     |
+| Set keyboard layout                   | ✅          | ❌     |
+| Adjust GNOME settings                 | ✅          | ❌     |
 | Setup tmux                            | ❌          | ✅     |
 | Setup samba                           | ❌          | ✅     |
 | Setup ufw                             | ❌          | ✅     |
 | Disable ssh password auth             | ❌          | ✅     |
-| Adjust GNOME settings                 | ✅          | ❌     |
 
 ## Usage
 
