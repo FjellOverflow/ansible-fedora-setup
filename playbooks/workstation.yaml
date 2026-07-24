@@ -1,6 +1,0 @@
----
-- name: Setup Fedora Workstation edition
-  hosts: all
-  roles:
-    - common
-    - workstation
