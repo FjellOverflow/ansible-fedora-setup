@@ -1,7 +1,0 @@
----
-- name: Setup Fedora Server edition
-  hosts: all
-  tasks:
-    - name: Run role setup_fedora_server
-      ansible.builtin.include_role:
-        name: setup_fedora_server

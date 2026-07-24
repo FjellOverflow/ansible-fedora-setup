@@ -1,7 +1,6 @@
 ---
 - name: Setup Fedora Workstation edition
   hosts: all
-  tasks:
-    - name: Run role setup_fedora_workstation
-      ansible.builtin.include_role:
-        name: setup_fedora_workstation
+  roles:
+    - common
+    - workstation
